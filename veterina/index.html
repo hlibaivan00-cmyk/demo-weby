@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veterina Poruba – veterinární ordinace pro psy a kočky</title>
+<meta name="claude:search" content="Ukázkový jednostránkový web veterinární ordinace z Ostravy-Poruby. Obsahuje služby pro psy a kočky, ordinační hodiny s aktuálním oznámením, co vzít s sebou, místo pro online rezervaci, ukázkové recenze a objednávkový formulář. Teplý petrolejový design s oranžovými tlačítky, cookie lištou a zásadami ochrany osobních údajů.">
+<meta name="description" content="Veterinární ordinace Ostrava-Poruba: preventivní prohlídky, očkování, čipování, ošetření, kastrace a malé zákroky. Ordinační hodiny a objednání online.">
+<meta name="theme-color" content="#0b3a41">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3a41'/%3E%3Cg transform='translate%2812 12%29 scale%281.6667%29' fill='none' stroke='%2399f6e4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='9' r='1.8'/%3E%3Ccircle cx='11' cy='6' r='1.8'/%3E%3Ccircle cx='15' cy='7' r='1.8'/%3E%3Ccircle cx='18' cy='11' r='1.8'/%3E%3Cpath d='M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 2s-4 0-4-2z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Nunito Sans', 'system-ui', 'sans-serif'], display: ['Nunito', 'system-ui', 'sans-serif'] },
+        colors: {
+          brand: { 900: '#05262b', 800: '#0b3a41', 700: '#114c55', 600: '#19606b' },
+          acc: { 400: '#99f6e4', 500: '#2dd4bf' },
+          cta: { 500: '#f97316', 600: '#ea580c' }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { overflow-x: clip; }
+  * { min-width: 0; }
+  h1, h2, h3 { font-family: 'Nunito', system-ui, sans-serif; }
+  /* Fotky z Unsplash: když se nenačtou, zůstane pod nimi ilustrace */
+  .ph { position: relative; overflow: hidden; background: linear-gradient(135deg, #0b3a41, #19606b); }
+  .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .modal[hidden], .cookie[hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #99f6e4; outline-offset: 2px; }
+  input, textarea, select { font-size: 16px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased">
+
+<!-- ===== HLAVIČKA ===== -->
+<header class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#uvod" class="flex items-center gap-2 font-extrabold text-brand-800 text-lg font-display">
+      <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b3a41"/><g transform="translate(12 12) scale(1.6667)" fill="none" stroke="#99f6e4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 2s-4 0-4-2z"/></g></svg>
+      <span>Veterina Poruba</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-[15px] font-semibold text-slate-600" aria-label="Hlavní navigace">
+      <a href="#sluzby" class="hover:text-brand-800">Služby</a>
+      <a href="#ordinace" class="hover:text-brand-800">Ordinace</a>
+      <a href="#rezervace" class="hover:text-brand-800">Rezervace</a>
+      <a href="#proc-my" class="hover:text-brand-800">Proč my</a>
+      <a href="#recenze" class="hover:text-brand-800">Recenze</a>
+      <a href="#kontakt" class="hover:text-brand-800">Kontakt</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="tel:+420000000000" class="inline-flex items-center gap-2 bg-cta-500 hover:bg-cta-600 text-white font-bold rounded-full px-4 h-11 shadow-sm transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        Zavolat
+      </a>
+      <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center rounded-lg border border-slate-200 text-brand-800" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="md:hidden hidden border-t border-slate-200 bg-white" aria-label="Mobilní navigace">
+    <div class="px-4 py-2 flex flex-col text-base font-semibold text-brand-800">
+      <a href="#sluzby" class="py-3 border-b border-slate-100 last:border-0">Služby</a>
+      <a href="#ordinace" class="py-3 border-b border-slate-100 last:border-0">Ordinace</a>
+      <a href="#rezervace" class="py-3 border-b border-slate-100 last:border-0">Rezervace</a>
+      <a href="#proc-my" class="py-3 border-b border-slate-100 last:border-0">Proč my</a>
+      <a href="#recenze" class="py-3 border-b border-slate-100 last:border-0">Recenze</a>
+      <a href="#kontakt" class="py-3 border-b border-slate-100 last:border-0">Kontakt</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ===== ÚVOD ===== -->
+<section id="uvod" class="relative bg-brand-800 text-white pt-16">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center py-10 lg:py-20">
+    <div>
+      <p class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1 text-sm font-semibold text-acc-400">
+        <span class="w-2 h-2 rounded-full bg-cta-500"></span> Ordinace pro psy, kočky a malá zvířata
+      </p>
+      <h1 class="mt-5 text-[34px] sm:text-5xl font-extrabold leading-[1.08]">Klidná péče o vaše zvíře, kousek od domova.</h1>
+      <p class="mt-5 text-lg text-white/80 max-w-xl">Preventivní prohlídky, očkování, čipování i ošetření nemocných zvířat v Ostravě-Porubě. Objednaní mají přednost, akutní případy bereme po zavolání.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#kontakt" class="inline-flex justify-center items-center gap-2 bg-cta-500 hover:bg-cta-600 text-white text-lg font-bold rounded-xl px-6 h-14 transition">Objednat se</a>
+        <a href="#ordinace" class="inline-flex justify-center items-center bg-white text-brand-800 hover:bg-slate-100 text-lg font-bold rounded-xl px-6 h-14 transition">Ordinační hodiny</a>
+      </div>
+      <p class="mt-4 text-white/70 text-sm">Telefon: <strong class="text-white">+420 000 000 000</strong></p>
+      <ul class="mt-8 grid grid-cols-3 gap-3 max-w-md text-center">
+        <li class="bg-white/5 rounded-xl py-3 px-1"><strong class="block text-xl sm:text-2xl text-white leading-tight">psi a kočky</strong><span class="text-xs text-white/70">i malí savci</span></li>
+        <li class="bg-white/5 rounded-xl py-3 px-1"><strong class="block text-xl sm:text-2xl text-white leading-tight">objednání</strong><span class="text-xs text-white/70">online i telefonem</span></li>
+        <li class="bg-white/5 rounded-xl py-3 px-1"><strong class="block text-xl sm:text-2xl text-white leading-tight">akutně</strong><span class="text-xs text-white/70">po zavolání</span></li>
+      </ul>
+    </div>
+
+    <div class="ph rounded-3xl aspect-[4/3] lg:aspect-[5/6] shadow-2xl ring-1 ring-white/10">
+      <!-- Ilustrace (záloha, pokud se fotka nenačte) -->
+      <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="420" fill="#114c55"/><circle cx="310" cy="90" r="140" fill="#19606b"/><rect x="0" y="330" width="400" height="90" fill="#05262b"/>
+<g fill="#fde7c8"><ellipse cx="190" cy="270" rx="95" ry="70"/><circle cx="150" cy="170" r="62"/></g>
+<path d="M100 130c-20 10-30 50-15 70 10-15 20-30 30-55z" fill="#d6a46b"/><path d="M196 125c22 5 38 45 25 70-12-14-22-30-30-55z" fill="#d6a46b"/>
+<circle cx="130" cy="165" r="7" fill="#1e293b"/><circle cx="170" cy="165" r="7" fill="#1e293b"/><ellipse cx="150" cy="192" rx="12" ry="8" fill="#1e293b"/>
+<path d="M150 200v10M138 214c6 6 18 6 24 0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M270 300c40-10 60-50 50-90" stroke="#d6a46b" stroke-width="22" fill="none" stroke-linecap="round"/>
+<g transform="translate(300 80)"><rect x="-40" y="-40" width="80" height="80" rx="18" fill="#fff"/><path d="M-8-24h16v16h16v16H8v16H-8V8h-16V-8h16z" fill="#f97316"/></g>
+<path d="M100 230c30 25 80 25 110 0" stroke="#f97316" stroke-width="12" fill="none"/></svg>
+      <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1000&q=70" alt="Veterinářka vyšetřuje psa" loading="eager" onerror="this.remove()">
+      <div class="absolute left-4 right-4 bottom-4 bg-white text-brand-800 rounded-2xl p-4 flex items-center gap-3 shadow-lg">
+        <span class="w-11 h-11 rounded-full bg-cta-500/15 text-cta-600 grid place-items-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        </span>
+        <p class="text-sm leading-snug"><strong class="block text-base">Akutní případ?</strong>Zavolejte hned, domluvíme se, kdy přijet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLUŽBY ===== -->
+<section id="sluzby" class="bg-slate-50 py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Co pro vaše zvíře děláme</h2>
+      <p class="mt-3 text-lg text-slate-600">Prevence, diagnostika i léčba. Na všechno si bereme čas, aby se zvíře u nás bálo co nejméně.</p>
+    </div>
+    <div id="servicesGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- ===== ORDINAČNÍ HODINY ===== -->
+<section id="ordinace" class="py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-5 gap-8">
+    <div class="lg:col-span-2 bg-brand-800 text-white rounded-3xl p-6 sm:p-8">
+      <h2 class="text-3xl font-extrabold leading-tight">Ordinační hodiny</h2>
+      <table class="mt-5 w-full text-[16px]"><tr class="border-b border-white/10 last:border-0"><th scope="row" class="py-2.5 pr-6 text-left font-semibold">Pondělí</th><td class="py-2.5">8:00 – 12:00, 14:00 – 18:00</td></tr><tr class="border-b border-white/10 last:border-0"><th scope="row" class="py-2.5 pr-6 text-left font-semibold">Úterý</th><td class="py-2.5">8:00 – 12:00</td></tr><tr class="border-b border-white/10 last:border-0"><th scope="row" class="py-2.5 pr-6 text-left font-semibold">Středa</th><td class="py-2.5">14:00 – 19:00</td></tr><tr class="border-b border-white/10 last:border-0"><th scope="row" class="py-2.5 pr-6 text-left font-semibold">Čtvrtek</th><td class="py-2.5">8:00 – 12:00, 14:00 – 18:00</td></tr><tr class="border-b border-white/10 last:border-0"><th scope="row" class="py-2.5 pr-6 text-left font-semibold">Pátek</th><td class="py-2.5">8:00 – 13:00</td></tr></table>
+      <p class="mt-5 rounded-xl bg-cta-500/20 text-white p-4 text-[15px]"><strong>Aktuálně:</strong> Ukázka oznámení: 23. 12. – 1. 1. dovolená, zástup zajišťuje kolegyně.</p>
+    </div>
+    <div class="lg:col-span-3">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Než k nám přijdete</h2>
+      <div class="mt-6 grid sm:grid-cols-2 gap-5"><div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6"><span class="w-11 h-11 rounded-xl bg-acc-400/20 text-brand-700 grid place-items-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8 7h7M8 10h5"/></svg></span><h3 class="mt-4 text-lg font-extrabold text-brand-800">Vezměte pas nebo očkovací průkaz</h3><p class="mt-1 text-slate-600">Ať vidíme, kdy bylo zvíře naposledy očkované a odčervené.</p></div><div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6"><span class="w-11 h-11 rounded-xl bg-acc-400/20 text-brand-700 grid place-items-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 class="mt-4 text-lg font-extrabold text-brand-800">Přijďte v čas objednání</h3><p class="mt-1 text-slate-600">Objednaní mají přednost. Akutní případy bereme po telefonu.</p></div><div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6"><span class="w-11 h-11 rounded-xl bg-acc-400/20 text-brand-700 grid place-items-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 2s-4 0-4-2z"/></svg></span><h3 class="mt-4 text-lg font-extrabold text-brand-800">Psa na vodítku, kočku v přepravce</h3><p class="mt-1 text-slate-600">V čekárně se tak zvířata nebudou stresovat navzájem.</p></div><div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6"><span class="w-11 h-11 rounded-xl bg-acc-400/20 text-brand-700 grid place-items-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg></span><h3 class="mt-4 text-lg font-extrabold text-brand-800">Na odběr krve nalačno</h3><p class="mt-1 text-slate-600">Pokud jdete na krevní testy, zvíře ráno nekrmte.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ONLINE REZERVACE ===== -->
+<section id="rezervace" class="bg-acc-400/15 py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="max-w-2xl"><h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Objednejte se online</h2><p class="mt-3 text-lg text-slate-600">Vyberte si volný termín v kalendáři. Potvrzení přijde e-mailem a den předem vám připomeneme návštěvu.</p></div>
+    <div class="bg-white rounded-3xl ring-1 ring-slate-200 p-6 sm:p-8 shadow-sm">
+      <!-- Online rezervace: po založení účtu vložte sem iframe z Reservio nebo Calendly, např.
+      <iframe src="https://VASE-FIRMA.reservio.com/" title="Online rezervace" class="w-full h-[640px] rounded-2xl border-0" loading="lazy"></iframe>
+      -->
+      <div class="flex items-center gap-3 text-brand-800"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg><strong class="text-xl font-display">Rezervační kalendář</strong></div>
+      <ul class="mt-5 grid gap-3"><li class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-4 py-3"><span>Úterý 9:30</span><span class="text-sm font-semibold text-brand-700">Očkování</span></li><li class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-4 py-3"><span>Středa 15:00</span><span class="text-sm font-semibold text-brand-700">Preventivní prohlídka</span></li><li class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-4 py-3"><span>Čtvrtek 16:30</span><span class="text-sm font-semibold text-brand-700">Kontrola po zákroku</span></li></ul>
+      <p class="mt-4 text-sm text-slate-500">Ukázka. Na hotovém webu tu bude živý kalendář volných termínů (Reservio nebo Calendly).</p>
+      <a href="#kontakt" class="mt-5 inline-flex items-center h-12 px-6 rounded-xl bg-cta-500 hover:bg-cta-600 text-white font-bold">Objednat se</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROČ MY ===== -->
+<section id="proc-my" class="py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div class="ph rounded-3xl aspect-[4/3] order-last lg:order-first">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="#f1f5f9"/>
+        <circle cx="320" cy="60" r="120" fill="#99f6e4" opacity=".35"/>
+        <rect x="0" y="220" width="400" height="80" fill="#0b3a41"/>
+        <circle cx="150" cy="150" r="95" fill="#fff" stroke="#19606b" stroke-width="3"/>
+        <g transform="translate(90 90) scale(5)" fill="none" stroke="#0b3a41" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 2s-4 0-4-2z"/></g>
+        <circle cx="300" cy="190" r="52" fill="#f97316"/>
+        <g transform="translate(270 160) scale(2.5)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M8 11h2l1-2 2 4 1-2h2"/></g>
+      </svg>
+      <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1000&q=70" alt="Pes při návštěvě veterináře" loading="lazy" onerror="this.remove()">
+    </div>
+    <div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Proč k nám</h2>
+      <p class="mt-3 text-lg text-slate-600">Malá ordinace, kde vás i vaše zvíře poznáme. Žádné spěchání a vysvětlíme vám každý krok.</p>
+      <ul id="whyList" class="mt-8 grid sm:grid-cols-2 gap-5"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECENZE ===== -->
+<section id="recenze" class="bg-brand-800 text-white py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Co říkají majitelé</h2>
+    <p class="mt-2 text-sm text-white/70">Ukázkové recenze, na webu je nahradí skutečná hodnocení majitelů zvířat.</p>
+    <div id="reviewsGrid" class="mt-10 grid md:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<section id="kontakt" class="bg-slate-50 py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-5 gap-10">
+    <div class="lg:col-span-2">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Objednejte se</h2>
+      <p class="mt-3 text-lg text-slate-600">Napište nám, s čím potřebujete pomoct. Ozveme se s termínem. U akutních případů raději volejte.</p>
+
+      <a href="tel:+420000000000" class="mt-8 flex items-center gap-4 bg-cta-500 hover:bg-cta-600 text-white rounded-2xl p-5 transition">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span><span class="block text-sm opacity-90">Objednávky a akutní případy</span><strong class="text-2xl">+420 000 000 000</strong></span>
+      </a>
+
+      <dl class="mt-6 space-y-5 text-slate-700">
+        <div>
+          <dt class="font-bold text-brand-800">E-mail</dt>
+          <dd><a href="mailto:info@veterina-poruba.cz" class="text-brand-600 underline underline-offset-2">info@veterina-poruba.cz</a></dd>
+        </div>
+        <div>
+          <dt class="font-bold text-brand-800">Ordinační hodiny</dt>
+          <dd>
+            <table class="mt-1 text-[15px]">
+              <tr><td class="pr-6 align-top">Po, Čt</td><td>8 – 12, 14 – 18</td></tr>
+              <tr><td class="pr-6 align-top">Út</td><td>8 – 12</td></tr>
+              <tr><td class="pr-6 align-top">St</td><td>14 – 19</td></tr>
+              <tr><td class="pr-6 align-top">Pá</td><td>8 – 13</td></tr>
+            </table>
+          </dd>
+        </div>
+        <div>
+          <dt class="font-bold text-brand-800">Kde nás najdete</dt>
+          <dd>Ostrava-Poruba, Ulice 000. Parkování před ordinací, bezbariérový vstup.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-3">
+      <form id="leadForm" action="https://api.web3forms.com/submit" method="POST" class="bg-white rounded-3xl shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
+        <!-- Web3Forms: sem vložte svůj access key z web3forms.com -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="Nové objednání z webu veteriny">
+        <input type="hidden" name="from_name" value="Web Veterina Poruba">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+
+        <h3 class="text-2xl font-extrabold text-brand-800">Objednání do ordinace</h3>
+        <p class="mt-1 text-slate-600">Napište druh zvířete a důvod návštěvy. Ozveme se s termínem.</p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="font-semibold text-brand-800">Jméno *</span>
+            <input id="f-name" name="name" type="text" required autocomplete="name" class="mt-1 w-full h-12 rounded-xl border border-slate-300 px-4 focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none">
+          </label>
+          <label class="block">
+            <span class="font-semibold text-brand-800">Telefon *</span>
+            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+420" class="mt-1 w-full h-12 rounded-xl border border-slate-300 px-4 focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none">
+          </label>
+          <label class="block">
+            <span class="font-semibold text-brand-800">E-mail</span>
+            <input id="f-email" name="email" type="email" autocomplete="email" class="mt-1 w-full h-12 rounded-xl border border-slate-300 px-4 focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none">
+          </label>
+          <label class="block">
+            <span class="font-semibold text-brand-800">Důvod návštěvy</span>
+            <select id="f-topic" name="topic" class="mt-1 w-full h-12 rounded-xl border border-slate-300 px-3 bg-white focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none">
+              <option>Očkování</option>
+              <option>Preventivní prohlídka</option>
+              <option>Nemoc nebo zranění</option>
+              <option>Čipování a pas</option>
+              <option>Kastrace</option>
+              <option>Jiné</option>
+            </select>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="font-semibold text-brand-800">Zvíře a popis *</span>
+            <textarea id="f-msg" name="message" rows="5" required placeholder="Např. pes, 3 roky, kulhá na zadní nohu od včerejška…" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none"></textarea>
+          </label>
+        </div>
+
+        <button type="submit" id="submitBtn" class="mt-6 w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-brand-800 hover:bg-brand-700 text-white text-lg font-bold rounded-xl px-8 h-14 transition">Odeslat objednání</button>
+        <p class="mt-3 text-[13px] text-slate-500">
+          Odesláním formuláře berete na vědomí zpracování osobních údajů.
+          <button type="button" data-open-privacy class="underline underline-offset-2 text-brand-600 hover:text-brand-800">Zásady ochrany osobních údajů</button>
+        </p>
+        <p id="formMsg" class="mt-4 hidden rounded-xl p-4 font-semibold" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== PATIČKA ===== -->
+<footer class="bg-brand-900 text-white/75 pt-12 pb-24 md:pb-10">
+  <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-3 gap-8 text-[15px]">
+    <div>
+      <p class="font-extrabold text-white text-lg font-display">Veterina Poruba</p>
+      <p class="mt-2">Veterinární péče o psy, kočky a malá zvířata v Ostravě-Porubě.</p>
+    </div>
+    <div>
+      <p class="font-bold text-white">Provozovatel</p>
+      <p class="mt-2">Jméno a příjmení / název firmy<br>IČO: 00000000<br>Adresa: Ulice 000, 708 00 Ostrava-Poruba<br>Podnikatel zapsaný v živnostenském rejstříku</p>
+    </div>
+    <div>
+      <p class="font-bold text-white">Kontakt</p>
+      <p class="mt-2">+420 000 000 000<br>info@veterina-poruba.cz</p>
+      <p class="mt-4 flex flex-col items-start gap-2">
+        <button type="button" data-open-privacy class="underline underline-offset-2 hover:text-white">Ochrana osobních údajů</button>
+        <button type="button" id="cookieSettingsLink" class="underline underline-offset-2 hover:text-white">Nastavení cookies</button>
+      </p>
+    </div>
+  </div>
+  <p class="max-w-6xl mx-auto px-4 mt-10 pt-6 border-t border-white/10 text-sm text-white/60">© <span id="year">2026</span> Veterina Poruba. Všechna práva vyhrazena.</p>
+</footer>
+
+<!-- Mobilní lišta pro rychlé volání -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 p-2 grid grid-cols-2 gap-2">
+  <a href="tel:+420000000000" class="h-12 rounded-xl bg-cta-500 text-white font-bold grid place-items-center">Zavolat</a>
+  <a href="#kontakt" class="h-12 rounded-xl bg-brand-800 text-white font-bold grid place-items-center">Objednat</a>
+</div>
+
+<!-- ===== MODÁL: OCHRANA OSOBNÍCH ÚDAJŮ ===== -->
+<div id="privacyModal" class="modal fixed inset-0 z-50 bg-brand-900/70 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+  <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-2xl">
+    <div class="flex items-center justify-between gap-4 p-5 border-b border-slate-200">
+      <h2 id="privacyTitle" class="text-xl font-extrabold text-brand-800">Zásady ochrany osobních údajů</h2>
+      <button type="button" data-close-modal class="w-11 h-11 grid place-items-center rounded-lg hover:bg-slate-100 text-slate-600" aria-label="Zavřít">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="p-5 overflow-y-auto text-[15px] leading-relaxed text-slate-700 space-y-4">
+      <p><strong>Správce údajů:</strong> Jméno a příjmení / název firmy, IČO: 00000000, se sídlem Ulice 000, 708 00 Ostrava-Poruba, e-mail: info@veterina-poruba.cz, tel.: +420 000 000 000.</p>
+      <h3 class="font-bold text-brand-800">Jaké údaje zpracováváme</h3>
+      <p>Pokud nám pošlete poptávku, zpracováváme jméno, telefon, e-mail a text vaší zprávy. Jiné údaje po vás nechceme.</p>
+      <h3 class="font-bold text-brand-800">Proč a na jakém základě</h3>
+      <p>Údaje používáme jen k tomu, abychom vás mohli kontaktovat, připravit nabídku a případně provést zakázku. Právním základem je jednání o smlouvě a její plnění (čl. 6 odst. 1 písm. b) GDPR) a plnění zákonných povinností, např. účetních (čl. 6 odst. 1 písm. c) GDPR).</p>
+      <h3 class="font-bold text-brand-800">Jak dlouho údaje uchováváme</h3>
+      <p>Poptávky, ze kterých nevznikne zakázka, mažeme nejpozději do 12 měsíců. Údaje ze zakázek uchováváme po dobu, kterou vyžadují právní předpisy (zejména daňové a účetní).</p>
+      <h3 class="font-bold text-brand-800">Komu údaje předáváme</h3>
+      <p>Údaje neprodáváme ani nepředáváme třetím stranám pro marketing. Zpracovatelem je pouze poskytovatel služby pro odesílání formuláře (Web3Forms), poskytovatel rezervačního systému a poskytovatel e-mailu a hostingu webu.</p>
+      <h3 class="font-bold text-brand-800">Cookies</h3>
+      <p>Nezbytné cookies potřebujeme pro správné fungování webu. Analytické a marketingové cookies používáme jen s vaším souhlasem, který můžete kdykoli změnit přes odkaz „Nastavení cookies“ v patičce.</p>
+      <h3 class="font-bold text-brand-800">Vaše práva</h3>
+      <p>Máte právo na přístup k údajům, jejich opravu nebo výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Stačí nám napsat na uvedený e-mail. Pokud máte pocit, že s údaji nezacházíme správně, můžete podat stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz).</p>
+      <p class="text-sm text-slate-500">Tyto zásady platí od 1. 1. 2027.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COOKIE LIŠTA ===== -->
+<div id="cookieBanner" class="cookie fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4" role="dialog" aria-live="polite" aria-labelledby="cookieTitle" hidden>
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl ring-1 ring-slate-200 p-5">
+    <p id="cookieTitle" class="font-extrabold text-brand-800 text-lg">Tato webová stránka používá cookies</p>
+    <p class="mt-1 text-[15px] text-slate-600">Nezbytné cookies zajišťují fungování webu. S vaším souhlasem použijeme i analytické a marketingové cookies, abychom web mohli zlepšovat.
+      <button type="button" data-open-privacy class="underline underline-offset-2 text-brand-600">Více informací</button></p>
+
+    <div id="cookieChoices" class="hidden mt-4 grid gap-2">
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+        <input type="checkbox" checked disabled class="mt-1 w-5 h-5 accent-slate-700">
+        <span><strong class="text-brand-800">Nezbytné</strong><span class="block text-sm text-slate-500">Vždy aktivní, bez nich web nefunguje.</span></span>
+      </label>
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+        <input id="ck-analytics" type="checkbox" class="mt-1 w-5 h-5 accent-slate-700">
+        <span><strong class="text-brand-800">Analytické</strong><span class="block text-sm text-slate-500">Anonymní statistiky návštěvnosti.</span></span>
+      </label>
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+        <input id="ck-marketing" type="checkbox" class="mt-1 w-5 h-5 accent-slate-700">
+        <span><strong class="text-brand-800">Marketingové</strong><span class="block text-sm text-slate-500">Měření reklam a remarketing.</span></span>
+      </label>
+    </div>
+
+    <div class="mt-4 flex flex-col sm:flex-row gap-2">
+      <button type="button" id="ckAll" class="h-12 px-5 rounded-xl bg-brand-800 hover:bg-brand-700 text-white font-bold">Povolit vše</button>
+      <button type="button" id="ckSelect" class="h-12 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-brand-800 font-bold">Povolit výběr</button>
+      <button type="button" id="ckDeny" class="h-12 px-5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold">Odmítnout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  $('year').textContent = new Date().getFullYear();
+
+  /* --- Mobilní menu --- */
+  const menuBtn = $('menuBtn'), mobileNav = $('mobileNav');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileNav.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', false);
+  }));
+
+  /* --- Služby --- */
+  const ico = {"heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/><path d=\"M8 11h2l1-2 2 4 1-2h2\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/>", "paw": "<circle cx=\"7\" cy=\"9\" r=\"1.8\"/><circle cx=\"11\" cy=\"6\" r=\"1.8\"/><circle cx=\"15\" cy=\"7\" r=\"1.8\"/><circle cx=\"18\" cy=\"11\" r=\"1.8\"/><path d=\"M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 2s-4 0-4-2z\"/>", "xray": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 9c0-1.5 1.5-2 2-2s1 .5 2 .5 1.5-.5 2-.5 2 .5 2 2-1 2-1 4-1 3-1.5 3-1-2-1.5-2-1 2-1.5 2S9 15 9 13s-1-2.5-1-4z\"/>", "wrench": "<path d=\"M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 0-5-5L3 14l-1-1 4-4a4 4 0 0 1 5-5z\"/>", "syringe": "<path d=\"M18 3l3 3M16 5l3 3M17.5 6.5L8 16l-3 1 1-3 9.5-9.5\"/><path d=\"M11 9l2 2M9 11l2 2M3 21l3-3\"/>"};
+  const services = [["syringe", "Očkování a odčervení", "Základní i povinné očkování proti vzteklině, zápis do pasu, plán odčervení.", true], ["heart", "Preventivní prohlídky", "Celková prohlídka, krevní testy, kontrola zubů a srsti. Nemoci zachytíme včas."], ["paw", "Čipování a pasy", "Označení mikročipem a vystavení pasu pro cestování do zahraničí."], ["wrench", "Kastrace a zákroky", "Kastrace psů i koček, ošetření ran, odstranění zubního kamene."], ["xray", "Diagnostika", "Ultrazvuk, rentgen a laboratorní vyšetření krve přímo v ordinaci."]];
+  $('servicesGrid').innerHTML = services.map(([i, t, d, hot]) => `
+    <article class="${hot ? 'bg-brand-800 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'} rounded-2xl p-6 flex flex-col">
+      <span class="w-12 h-12 rounded-xl grid place-items-center ${hot ? 'bg-cta-500 text-white' : 'bg-acc-400/20 text-brand-700'}">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[i]}</svg>
+      </span>
+      <h3 class="mt-4 text-xl font-extrabold ${hot ? 'text-white' : 'text-brand-800'}">${t}</h3>
+      <p class="mt-2 ${hot ? 'text-white/80' : ''}">${d}</p>
+      ${hot ? '<a href="tel:+420000000000" class="mt-5 inline-flex self-start items-center h-11 px-4 rounded-lg bg-cta-500 hover:bg-cta-600 font-bold">Zavolat do ordinace</a>' : ''}
+    </article>`).join('') + `
+    <article class="rounded-2xl p-6 bg-acc-400/20 flex flex-col justify-center">
+      <h3 class="text-xl font-extrabold text-brand-800">Exotická zvířata</h3>
+      <p class="mt-2 text-slate-700">Králíky, morčata a fretky ošetříme. U plazů a ptáků doporučíme specialistu.</p>
+      <a href="#kontakt" class="mt-4 font-bold text-brand-700 underline underline-offset-4">Zeptat se</a>
+    </article>`;
+
+  /* --- Proč my --- */
+  const why = [["Čas na každé zvíře", "Na vyšetření si bereme čas, i na vaše otázky."], ["Jasné ceny", "Cenu ošetření řekneme předem."], ["Bez stresu", "Klidná čekárna a šetrné zacházení."], ["Kousek od domova", "Snadno dostupné z celé Poruby."]];
+  $('whyList').innerHTML = why.map(([t, d]) => `
+    <li class="flex gap-3">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-cta-500 text-white grid place-items-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+      </span>
+      <span><strong class="block text-lg text-brand-800">${t}</strong><span class="text-slate-600">${d}</span></span>
+    </li>`).join('');
+
+  /* --- Recenze (ukázkové) --- */
+  const reviews = [["Petra L.", "Poruba", "Naše kočka se jinde vždycky hrozně bála. Tady byla v klidu a paní doktorka si na ni udělala čas."], ["Jakub M.", "Pustkovec", "Akutně jsme volali v pátek odpoledne, vzali nás hned. Pes je v pořádku."], ["Marie Z.", "Martinov", "Očkování a čip pro štěně, všechno vysvětleno, včetně plánu odčervení."]];
+  const star = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="#f97316" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>';
+  $('reviewsGrid').innerHTML = reviews.map(([n, p, t]) => `
+    <figure class="bg-white/5 ring-1 ring-white/10 rounded-2xl p-6 flex flex-col">
+      <div class="flex gap-1" aria-label="5 z 5 hvězdiček">${star.repeat(5)}</div>
+      <blockquote class="mt-4 text-white/90 flex-1">„${t}“</blockquote>
+      <figcaption class="mt-5 font-bold">${n} <span class="font-normal text-white/60">· ${p}</span></figcaption>
+    </figure>`).join('');
+
+  /* --- Modál ochrany osobních údajů --- */
+  const modal = $('privacyModal');
+  let lastFocus = null;
+  const openModal = () => { lastFocus = document.activeElement; modal.hidden = false; document.body.style.overflow = 'hidden'; modal.querySelector('[data-close-modal]').focus(); };
+  const closeModal = () => { modal.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+  document.querySelectorAll('[data-open-privacy]').forEach(b => b.addEventListener('click', openModal));
+  modal.querySelector('[data-close-modal]').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  /* --- Cookies (souhlas v localStorage) --- */
+  const KEY = 'cookie_consent_v1';
+  const banner = $('cookieBanner'), choices = $('cookieChoices'), selBtn = $('ckSelect');
+  const readConsent = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const saveConsent = (analytics, marketing) => {
+    const c = { necessary: true, analytics, marketing, date: new Date().toISOString() };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    banner.hidden = true;
+    applyConsent(c);
+  };
+  // Sem lze později doplnit načtení Google Analytics apod. podle souhlasu
+  const applyConsent = c => { document.documentElement.dataset.cookies = [c.analytics && 'analytics', c.marketing && 'marketing'].filter(Boolean).join(' ') || 'necessary'; };
+  const showBanner = () => {
+    const c = readConsent();
+    $('ck-analytics').checked = !!(c && c.analytics);
+    $('ck-marketing').checked = !!(c && c.marketing);
+    choices.classList.add('hidden'); selBtn.textContent = 'Povolit výběr';
+    banner.hidden = false;
+  };
+  $('ckAll').addEventListener('click', () => saveConsent(true, true));
+  $('ckDeny').addEventListener('click', () => saveConsent(false, false));
+  selBtn.addEventListener('click', () => {
+    if (choices.classList.contains('hidden')) { choices.classList.remove('hidden'); selBtn.textContent = 'Uložit výběr'; }
+    else saveConsent($('ck-analytics').checked, $('ck-marketing').checked);
+  });
+  $('cookieSettingsLink').addEventListener('click', showBanner);
+  const existing = readConsent();
+  existing ? applyConsent(existing) : showBanner();
+
+  /* --- Formulář (Web3Forms) --- */
+  const form = $('leadForm'), msg = $('formMsg'), btn = $('submitBtn');
+  const show = (ok, text) => {
+    msg.textContent = text;
+    msg.className = 'mt-4 rounded-xl p-4 font-semibold ' + (ok ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800');
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get('access_key') === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      show(true, 'Děkujeme, objednání by bylo odesláno. (Ukázka: po vložení klíče Web3Forms začne formulář posílat e-maily.)');
+      form.reset();
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Odesílám…';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message);
+      show(true, 'Děkujeme! Brzy se ozveme s termínem.');
+      form.reset();
+    } catch (err) {
+      show(false, 'Odeslání se nepovedlo. Zavolejte nám prosím na +420 000 000 000.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Odeslat objednání';
+    }
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f-name,#f-phone,#f-email,#f-topic,#f-msg').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

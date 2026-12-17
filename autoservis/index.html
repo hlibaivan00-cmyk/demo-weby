@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoservis Poruba – opravy a servis aut v Ostravě</title>
+<meta name="claude:search" content="Ukázkový jednostránkový web autoservisu z Ostravy-Poruby. Obsahuje přehled služeb, orientační ceník, důvody proč si servis vybrat, ukázkové recenze, kontakty a formulář pro objednání auta do servisu. Tmavý grafitový design s červenými tlačítky, cookie lištou a zásadami ochrany osobních údajů.">
+<meta name="description" content="Autoservis Ostrava-Poruba: pravidelný servis, opravy, diagnostika, příprava na STK, klimatizace a pneuservis. Cena předem, termín do pár dnů.">
+<meta name="theme-color" content="#161c27">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161c27'/%3E%3Cg transform='translate%2812 12%29 scale%281.6667%29' fill='none' stroke='%23fbbf24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 0-5-5L3 14l-1-1 4-4a4 4 0 0 1 5-5z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Barlow', 'system-ui', 'sans-serif'], display: ['Barlow Condensed', 'system-ui', 'sans-serif'] },
+        colors: {
+          brand: { 900: '#0b0f16', 800: '#161c27', 700: '#202838', 600: '#2b3549' },
+          acc: { 400: '#fbbf24', 500: '#f59e0b' },
+          cta: { 500: '#dc2626', 600: '#b91c1c' }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { overflow-x: clip; }
+  * { min-width: 0; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', system-ui, sans-serif; }
+  /* Fotky z Unsplash: když se nenačtou, zůstane pod nimi ilustrace */
+  .ph { position: relative; overflow: hidden; background: linear-gradient(135deg, #161c27, #2b3549); }
+  .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .modal[hidden], .cookie[hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  input, textarea, select { font-size: 16px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased">
+
+<!-- ===== HLAVIČKA ===== -->
+<header class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#uvod" class="flex items-center gap-2 font-extrabold text-brand-800 text-lg font-display">
+      <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#161c27"/><g transform="translate(12 12) scale(1.6667)" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 0-5-5L3 14l-1-1 4-4a4 4 0 0 1 5-5z"/></g></svg>
+      <span>Autoservis Poruba</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-[15px] font-semibold text-slate-600" aria-label="Hlavní navigace">
+      <a href="#sluzby" class="hover:text-brand-800">Služby</a>
+      <a href="#cenik" class="hover:text-brand-800">Ceník</a>
+      <a href="#proc-my" class="hover:text-brand-800">Proč my</a>
+      <a href="#recenze" class="hover:text-brand-800">Recenze</a>
+      <a href="#kontakt" class="hover:text-brand-800">Kontakt</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="tel:+420000000000" class="inline-flex items-center gap-2 bg-cta-500 hover:bg-cta-600 text-white font-bold rounded-full px-4 h-11 shadow-sm transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        Zavolat
+      </a>
+      <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center rounded-lg border border-slate-200 text-brand-800" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="md:hidden hidden border-t border-slate-200 bg-white" aria-label="Mobilní navigace">
+    <div class="px-4 py-2 flex flex-col text-base font-semibold text-brand-800">
+      <a href="#sluzby" class="py-3 border-b border-slate-100 last:border-0">Služby</a>
+      <a href="#cenik" class="py-3 border-b border-slate-100 last:border-0">Ceník</a>
+      <a href="#proc-my" class="py-3 border-b border-slate-100 last:border-0">Proč my</a>
+      <a href="#recenze" class="py-3 border-b border-slate-100 last:border-0">Recenze</a>
+      <a href="#kontakt" class="py-3 border-b border-slate-100 last:border-0">Kontakt</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ===== ÚVOD ===== -->
+<section id="uvod" class="relative bg-brand-800 text-white pt-16">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center py-10 lg:py-20">
+    <div>
+      <p class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1 text-sm font-semibold text-acc-400">
+        <span class="w-2 h-2 rounded-full bg-cta-500"></span> Servis všech značek osobních aut
+      </p>
+      <h1 class="mt-5 text-[34px] sm:text-5xl font-extrabold leading-[1.08]">Auto v servisu bez starostí. Řekneme cenu dřív, než začneme.</h1>
+      <p class="mt-5 text-lg text-white/80 max-w-xl">Pravidelný servis, opravy a diagnostika osobních a malých užitkových vozů v Ostravě-Porubě. Volejte nebo se objednejte online, termín najdeme obvykle do pár dnů.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#kontakt" class="inline-flex justify-center items-center gap-2 bg-cta-500 hover:bg-cta-600 text-white text-lg font-bold rounded-xl px-6 h-14 transition">Objednat auto do servisu</a>
+        <a href="#cenik" class="inline-flex justify-center items-center bg-white text-brand-800 hover:bg-slate-100 text-lg font-bold rounded-xl px-6 h-14 transition">Ceník služeb</a>
+      </div>
+      <p class="mt-4 text-white/70 text-sm">Telefon: <strong class="text-white">+420 000 000 000</strong></p>
+      <ul class="mt-8 grid grid-cols-3 gap-3 max-w-md text-center">
+        <li class="bg-white/5 rounded-xl py-3 px-1"><strong class="block text-xl sm:text-2xl text-white leading-tight">do 3 dnů</strong><span class="text-xs text-white/70">volný termín</span></li>
+        <li class="bg-white/5 rounded-xl py-3 px-1"><strong class="block text-xl sm:text-2xl text-white leading-tight">všechny</strong><span class="text-xs text-white/70">značky aut</span></li>
+        <li class="bg-white/5 rounded-xl py-3 px-1"><strong class="block text-xl sm:text-2xl text-white leading-tight">12 měs.</strong><span class="text-xs text-white/70">záruka na práci</span></li>
+      </ul>
+    </div>
+
+    <div class="ph rounded-3xl aspect-[4/3] lg:aspect-[5/6] shadow-2xl ring-1 ring-white/10">
+      <!-- Ilustrace (záloha, pokud se fotka nenačte) -->
+      <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="420" fill="#202838"/><circle cx="310" cy="90" r="140" fill="#2b3549"/><rect x="0" y="330" width="400" height="90" fill="#0b0f16"/>
+<rect x="40" y="300" width="320" height="16" rx="4" fill="#94a3b8"/><rect x="70" y="316" width="16" height="30" fill="#64748b"/><rect x="314" y="316" width="16" height="30" fill="#64748b"/>
+<g transform="translate(90 160) scale(1)"><path d="M10 80l25-45c5-9 12-13 22-13h106c10 0 17 4 22 13l25 45z" fill="#dc2626"/><rect x="0" y="78" width="220" height="44" rx="14" fill="#dc2626"/><path d="M48 70l16-32c3-5 6-7 12-7h68c6 0 9 2 12 7l16 32z" fill="#cbd5e1"/><path d="M108 31v39" stroke="#dc2626" stroke-width="5"/><circle cx="50" cy="122" r="24" fill="#1e293b"/><circle cx="50" cy="122" r="10" fill="#94a3b8"/><circle cx="170" cy="122" r="24" fill="#1e293b"/><circle cx="170" cy="122" r="10" fill="#94a3b8"/><rect x="6" y="90" width="22" height="10" rx="4" fill="#fde68a"/><rect x="192" y="90" width="22" height="10" rx="4" fill="#fca5a5"/></g>
+<g transform="translate(40 60) rotate(-30)"><rect x="0" y="20" width="18" height="110" rx="9" fill="#e2e8f0"/><path d="M-16 0a26 26 0 0 1 50 0v20H22V4h-8v16H-16z" fill="#e2e8f0"/></g></svg>
+      <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=70" alt="Mechanik při opravě auta v dílně" loading="eager" onerror="this.remove()">
+      <div class="absolute left-4 right-4 bottom-4 bg-white text-brand-800 rounded-2xl p-4 flex items-center gap-3 shadow-lg">
+        <span class="w-11 h-11 rounded-full bg-cta-500/15 text-cta-600 grid place-items-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        </span>
+        <p class="text-sm leading-snug"><strong class="block text-base">Bez překvapení na faktuře</strong>Když najdeme další závadu, nejdřív zavoláme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLUŽBY ===== -->
+<section id="sluzby" class="bg-slate-50 py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Co pro vaše auto uděláme</h2>
+      <p class="mt-3 text-lg text-slate-600">Od výměny oleje po opravu podvozku. Používáme díly v kvalitě originálu a na všechno dostanete fakturu s rozpisem.</p>
+    </div>
+    <div id="servicesGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- ===== CENÍK ===== -->
+<section id="cenik" class="py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl"><h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Orientační ceník</h2><p class="mt-3 text-lg text-slate-600">Ať víte předem, s čím počítat. Přesnou cenu řekneme po prohlídce auta.</p></div>
+    <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5"><div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6"><h3 class="text-xl font-extrabold text-brand-800">Servis</h3><ul class="mt-3 text-[15px]"><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Výměna oleje a filtru</span><strong class="text-brand-800 whitespace-nowrap">od 590 Kč</strong></li><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Velký servis</span><strong class="text-brand-800 whitespace-nowrap">od 2 490 Kč</strong></li><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Výměna rozvodů</span><strong class="text-brand-800 whitespace-nowrap">od 4 900 Kč</strong></li></ul></div><div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6"><h3 class="text-xl font-extrabold text-brand-800">Opravy</h3><ul class="mt-3 text-[15px]"><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Brzdové destičky (náprava)</span><strong class="text-brand-800 whitespace-nowrap">od 890 Kč</strong></li><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Diagnostika</span><strong class="text-brand-800 whitespace-nowrap">od 490 Kč</strong></li><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Geometrie</span><strong class="text-brand-800 whitespace-nowrap">od 790 Kč</strong></li></ul></div><div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6"><h3 class="text-xl font-extrabold text-brand-800">Sezónně</h3><ul class="mt-3 text-[15px]"><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Přezutí kompletních kol</span><strong class="text-brand-800 whitespace-nowrap">od 400 Kč</strong></li><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Plnění klimatizace</span><strong class="text-brand-800 whitespace-nowrap">od 1 290 Kč</strong></li><li class="flex items-baseline justify-between gap-4 py-3 border-b border-slate-100 last:border-0"><span>Příprava na STK</span><strong class="text-brand-800 whitespace-nowrap">od 690 Kč</strong></li></ul></div></div>
+    <p class="mt-4 text-sm text-slate-500">Orientační ukázkové ceny včetně práce. Skutečný ceník doplníme podle vaší nabídky.</p>
+  </div>
+</section>
+
+<!-- ===== PROČ MY ===== -->
+<section id="proc-my" class="py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div class="ph rounded-3xl aspect-[4/3] order-last lg:order-first">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="#f1f5f9"/>
+        <circle cx="320" cy="60" r="120" fill="#fbbf24" opacity=".35"/>
+        <rect x="0" y="220" width="400" height="80" fill="#161c27"/>
+        <circle cx="150" cy="150" r="95" fill="#fff" stroke="#2b3549" stroke-width="3"/>
+        <g transform="translate(90 90) scale(5)" fill="none" stroke="#161c27" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.6h7.2a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="20" r="1.5"/><circle cx="16.5" cy="20" r="1.5"/></g>
+        <circle cx="300" cy="190" r="52" fill="#dc2626"/>
+        <g transform="translate(270 160) scale(2.5)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 0-5-5L3 14l-1-1 4-4a4 4 0 0 1 5-5z"/></g>
+      </svg>
+      <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1000&q=70" alt="Mechanik kontroluje motor auta" loading="lazy" onerror="this.remove()">
+    </div>
+    <div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Proč jezdit k nám</h2>
+      <p class="mt-3 text-lg text-slate-600">Jsme malý místní servis. Auto dostane mechanik, který s vámi mluví, ne call centrum.</p>
+      <ul id="whyList" class="mt-8 grid sm:grid-cols-2 gap-5"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECENZE ===== -->
+<section id="recenze" class="bg-brand-800 text-white py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Co říkají řidiči</h2>
+    <p class="mt-2 text-sm text-white/70">Ukázkové recenze, na webu je nahradí skutečná hodnocení zákazníků.</p>
+    <div id="reviewsGrid" class="mt-10 grid md:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<section id="kontakt" class="bg-slate-50 py-16 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-5 gap-10">
+    <div class="lg:col-span-2">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-800 leading-tight">Objednejte auto do servisu</h2>
+      <p class="mt-3 text-lg text-slate-600">Zavolejte nebo vyplňte formulář. Ozveme se s termínem ještě týž den.</p>
+
+      <a href="tel:+420000000000" class="mt-8 flex items-center gap-4 bg-cta-500 hover:bg-cta-600 text-white rounded-2xl p-5 transition">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span><span class="block text-sm opacity-90">Objednávky a dotazy</span><strong class="text-2xl">+420 000 000 000</strong></span>
+      </a>
+
+      <dl class="mt-6 space-y-5 text-slate-700">
+        <div>
+          <dt class="font-bold text-brand-800">E-mail</dt>
+          <dd><a href="mailto:info@autoservis-poruba.cz" class="text-brand-600 underline underline-offset-2">info@autoservis-poruba.cz</a></dd>
+        </div>
+        <div>
+          <dt class="font-bold text-brand-800">Otevírací doba</dt>
+          <dd>
+            <table class="mt-1 text-[15px]">
+              <tr><td class="pr-6 align-top">Po – Pá</td><td>7:00 – 17:00</td></tr>
+              <tr><td class="pr-6 align-top">So</td><td>po domluvě</td></tr>
+              <tr><td class="pr-6 align-top">Ne</td><td>zavřeno</td></tr>
+            </table>
+          </dd>
+        </div>
+        <div>
+          <dt class="font-bold text-brand-800">Kde nás najdete</dt>
+          <dd>Ostrava-Poruba, Ulice 000. Parkování přímo u dílny, zastávka MHD pár minut pěšky.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-3">
+      <form id="leadForm" action="https://api.web3forms.com/submit" method="POST" class="bg-white rounded-3xl shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
+        <!-- Web3Forms: sem vložte svůj access key z web3forms.com -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="Nová objednávka do servisu z webu">
+        <input type="hidden" name="from_name" value="Web Autoservis Poruba">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+
+        <h3 class="text-2xl font-extrabold text-brand-800">Objednání do servisu</h3>
+        <p class="mt-1 text-slate-600">Napište značku auta a co potřebujete. Ozveme se s termínem a odhadem ceny.</p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="font-semibold text-brand-800">Jméno *</span>
+            <input id="f-name" name="name" type="text" required autocomplete="name" class="mt-1 w-full h-12 rounded-xl border border-slate-300 px-4 focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none">
+          </label>
+          <label class="block">
+            <span class="font-semibold text-brand-800">Telefon *</span>
+            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+420" class="mt-1 w-full h-12 rounded-xl border border-slate-300 px-4 focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none">
+          </label>
+          <label class="block">
+            <span class="font-semibold text-brand-800">E-mail</span>
+            <input id="f-email" name="email" type="email" autocomplete="email" class="mt-1 w-full h-12 rounded-xl border border-slate-300 px-4 focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none">
+          </label>
+          <label class="block">
+            <span class="font-semibold text-brand-800">Služba</span>
+            <select id="f-topic" name="topic" class="mt-1 w-full h-12 rounded-xl border border-slate-300 px-3 bg-white focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none">
+              <option>Pravidelný servis</option>
+              <option>Oprava nebo závada</option>
+              <option>Diagnostika</option>
+              <option>Příprava na STK</option>
+              <option>Pneuservis</option>
+              <option>Klimatizace</option>
+              <option>Jiné</option>
+            </select>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="font-semibold text-brand-800">Auto a popis závady *</span>
+            <textarea id="f-msg" name="message" rows="5" required placeholder="Např. Škoda Fabia 2015, při brzdění pípá a táhne doleva…" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-acc-500 focus:ring-2 focus:ring-acc-400/40 outline-none"></textarea>
+          </label>
+        </div>
+
+        <button type="submit" id="submitBtn" class="mt-6 w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-brand-800 hover:bg-brand-700 text-white text-lg font-bold rounded-xl px-8 h-14 transition">Odeslat objednávku</button>
+        <p class="mt-3 text-[13px] text-slate-500">
+          Odesláním formuláře berete na vědomí zpracování osobních údajů.
+          <button type="button" data-open-privacy class="underline underline-offset-2 text-brand-600 hover:text-brand-800">Zásady ochrany osobních údajů</button>
+        </p>
+        <p id="formMsg" class="mt-4 hidden rounded-xl p-4 font-semibold" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== PATIČKA ===== -->
+<footer class="bg-brand-900 text-white/75 pt-12 pb-24 md:pb-10">
+  <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-3 gap-8 text-[15px]">
+    <div>
+      <p class="font-extrabold text-white text-lg font-display">Autoservis Poruba</p>
+      <p class="mt-2">Servis a opravy osobních aut v Ostravě-Porubě.</p>
+    </div>
+    <div>
+      <p class="font-bold text-white">Provozovatel</p>
+      <p class="mt-2">Jméno a příjmení / název firmy<br>IČO: 00000000<br>Adresa: Ulice 000, 708 00 Ostrava-Poruba<br>Podnikatel zapsaný v živnostenském rejstříku</p>
+    </div>
+    <div>
+      <p class="font-bold text-white">Kontakt</p>
+      <p class="mt-2">+420 000 000 000<br>info@autoservis-poruba.cz</p>
+      <p class="mt-4 flex flex-col items-start gap-2">
+        <button type="button" data-open-privacy class="underline underline-offset-2 hover:text-white">Ochrana osobních údajů</button>
+        <button type="button" id="cookieSettingsLink" class="underline underline-offset-2 hover:text-white">Nastavení cookies</button>
+      </p>
+    </div>
+  </div>
+  <p class="max-w-6xl mx-auto px-4 mt-10 pt-6 border-t border-white/10 text-sm text-white/60">© <span id="year">2026</span> Autoservis Poruba. Všechna práva vyhrazena.</p>
+</footer>
+
+<!-- Mobilní lišta pro rychlé volání -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 p-2 grid grid-cols-2 gap-2">
+  <a href="tel:+420000000000" class="h-12 rounded-xl bg-cta-500 text-white font-bold grid place-items-center">Zavolat</a>
+  <a href="#kontakt" class="h-12 rounded-xl bg-brand-800 text-white font-bold grid place-items-center">Objednat</a>
+</div>
+
+<!-- ===== MODÁL: OCHRANA OSOBNÍCH ÚDAJŮ ===== -->
+<div id="privacyModal" class="modal fixed inset-0 z-50 bg-brand-900/70 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+  <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-2xl">
+    <div class="flex items-center justify-between gap-4 p-5 border-b border-slate-200">
+      <h2 id="privacyTitle" class="text-xl font-extrabold text-brand-800">Zásady ochrany osobních údajů</h2>
+      <button type="button" data-close-modal class="w-11 h-11 grid place-items-center rounded-lg hover:bg-slate-100 text-slate-600" aria-label="Zavřít">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="p-5 overflow-y-auto text-[15px] leading-relaxed text-slate-700 space-y-4">
+      <p><strong>Správce údajů:</strong> Jméno a příjmení / název firmy, IČO: 00000000, se sídlem Ulice 000, 708 00 Ostrava-Poruba, e-mail: info@autoservis-poruba.cz, tel.: +420 000 000 000.</p>
+      <h3 class="font-bold text-brand-800">Jaké údaje zpracováváme</h3>
+      <p>Pokud nám pošlete poptávku, zpracováváme jméno, telefon, e-mail a text vaší zprávy. Jiné údaje po vás nechceme.</p>
+      <h3 class="font-bold text-brand-800">Proč a na jakém základě</h3>
+      <p>Údaje používáme jen k tomu, abychom vás mohli kontaktovat, připravit nabídku a případně provést zakázku. Právním základem je jednání o smlouvě a její plnění (čl. 6 odst. 1 písm. b) GDPR) a plnění zákonných povinností, např. účetních (čl. 6 odst. 1 písm. c) GDPR).</p>
+      <h3 class="font-bold text-brand-800">Jak dlouho údaje uchováváme</h3>
+      <p>Poptávky, ze kterých nevznikne zakázka, mažeme nejpozději do 12 měsíců. Údaje ze zakázek uchováváme po dobu, kterou vyžadují právní předpisy (zejména daňové a účetní).</p>
+      <h3 class="font-bold text-brand-800">Komu údaje předáváme</h3>
+      <p>Údaje neprodáváme ani nepředáváme třetím stranám pro marketing. Zpracovatelem je pouze poskytovatel služby pro odesílání formuláře (Web3Forms) a poskytovatel e-mailu a hostingu webu.</p>
+      <h3 class="font-bold text-brand-800">Cookies</h3>
+      <p>Nezbytné cookies potřebujeme pro správné fungování webu. Analytické a marketingové cookies používáme jen s vaším souhlasem, který můžete kdykoli změnit přes odkaz „Nastavení cookies“ v patičce.</p>
+      <h3 class="font-bold text-brand-800">Vaše práva</h3>
+      <p>Máte právo na přístup k údajům, jejich opravu nebo výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Stačí nám napsat na uvedený e-mail. Pokud máte pocit, že s údaji nezacházíme správně, můžete podat stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz).</p>
+      <p class="text-sm text-slate-500">Tyto zásady platí od 1. 1. 2027.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COOKIE LIŠTA ===== -->
+<div id="cookieBanner" class="cookie fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4" role="dialog" aria-live="polite" aria-labelledby="cookieTitle" hidden>
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl ring-1 ring-slate-200 p-5">
+    <p id="cookieTitle" class="font-extrabold text-brand-800 text-lg">Tato webová stránka používá cookies</p>
+    <p class="mt-1 text-[15px] text-slate-600">Nezbytné cookies zajišťují fungování webu. S vaším souhlasem použijeme i analytické a marketingové cookies, abychom web mohli zlepšovat.
+      <button type="button" data-open-privacy class="underline underline-offset-2 text-brand-600">Více informací</button></p>
+
+    <div id="cookieChoices" class="hidden mt-4 grid gap-2">
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+        <input type="checkbox" checked disabled class="mt-1 w-5 h-5 accent-slate-700">
+        <span><strong class="text-brand-800">Nezbytné</strong><span class="block text-sm text-slate-500">Vždy aktivní, bez nich web nefunguje.</span></span>
+      </label>
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+        <input id="ck-analytics" type="checkbox" class="mt-1 w-5 h-5 accent-slate-700">
+        <span><strong class="text-brand-800">Analytické</strong><span class="block text-sm text-slate-500">Anonymní statistiky návštěvnosti.</span></span>
+      </label>
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+        <input id="ck-marketing" type="checkbox" class="mt-1 w-5 h-5 accent-slate-700">
+        <span><strong class="text-brand-800">Marketingové</strong><span class="block text-sm text-slate-500">Měření reklam a remarketing.</span></span>
+      </label>
+    </div>
+
+    <div class="mt-4 flex flex-col sm:flex-row gap-2">
+      <button type="button" id="ckAll" class="h-12 px-5 rounded-xl bg-brand-800 hover:bg-brand-700 text-white font-bold">Povolit vše</button>
+      <button type="button" id="ckSelect" class="h-12 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-brand-800 font-bold">Povolit výběr</button>
+      <button type="button" id="ckDeny" class="h-12 px-5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold">Odmítnout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  $('year').textContent = new Date().getFullYear();
+
+  /* --- Mobilní menu --- */
+  const menuBtn = $('menuBtn'), mobileNav = $('mobileNav');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileNav.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', false);
+  }));
+
+  /* --- Služby --- */
+  const ico = {"gauge": "<path d=\"M4 18a8 8 0 1 1 16 0\"/><path d=\"M12 18l4-6\"/><path d=\"M4 18h16\"/>", "car": "<path d=\"M5 16l1.5-5A2 2 0 0 1 8.4 9.6h7.2a2 2 0 0 1 1.9 1.4L19 16\"/><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"1.5\"/><circle cx=\"7.5\" cy=\"20\" r=\"1.5\"/><circle cx=\"16.5\" cy=\"20\" r=\"1.5\"/>", "snow": "<path d=\"M12 2v20M4 7l16 10M20 7L4 17\"/><path d=\"M9 4l3 2 3-2M9 20l3-2 3 2\"/>", "wrench": "<path d=\"M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 0-5-5L3 14l-1-1 4-4a4 4 0 0 1 5-5z\"/>", "cert": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 8h10M7 11h6\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><path d=\"M15.5 19.5L15 22l2-1 2 1-.5-2.5\"/>", "shield": "<path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M8.5 12l2.5 2.5 4.5-5\"/>"};
+  const services = [["wrench", "Pravidelný servis", "Výměna oleje a filtrů podle servisního plánu výrobce, zápis do servisní knížky.", true], ["gauge", "Diagnostika závad", "Počítačová diagnostika, svítící kontrolky, problémy s motorem i elektronikou."], ["car", "Brzdy a podvozek", "Destičky, kotouče, tlumiče, ramena a geometrie. Auto, které jede rovně a brzdí jistě."], ["cert", "Příprava na STK", "Prohlédneme auto, opravíme, co by neprošlo, a na STK ho můžeme i odvézt."], ["snow", "Klimatizace", "Plnění, dezinfekce a kontrola těsnosti. Na jaro i na léto."]];
+  $('servicesGrid').innerHTML = services.map(([i, t, d, hot]) => `
+    <article class="${hot ? 'bg-brand-800 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'} rounded-2xl p-6 flex flex-col">
+      <span class="w-12 h-12 rounded-xl grid place-items-center ${hot ? 'bg-cta-500 text-white' : 'bg-acc-400/20 text-brand-700'}">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[i]}</svg>
+      </span>
+      <h3 class="mt-4 text-xl font-extrabold ${hot ? 'text-white' : 'text-brand-800'}">${t}</h3>
+      <p class="mt-2 ${hot ? 'text-white/80' : ''}">${d}</p>
+      ${hot ? '<a href="#kontakt" class="mt-5 inline-flex self-start items-center h-11 px-4 rounded-lg bg-cta-500 hover:bg-cta-600 font-bold">Objednat servis</a>' : ''}
+    </article>`).join('') + `
+    <article class="rounded-2xl p-6 bg-acc-400/20 flex flex-col justify-center">
+      <h3 class="text-xl font-extrabold text-brand-800">Pneuservis i drobnosti</h3>
+      <p class="mt-2 text-slate-700">Přezujeme, vyvážíme a uskladníme pneumatiky. Vyměníme žárovky, stěrače nebo baterii na počkání.</p>
+      <a href="#kontakt" class="mt-4 font-bold text-brand-700 underline underline-offset-4">Domluvit termín</a>
+    </article>`;
+
+  /* --- Proč my --- */
+  const why = [["Cena předem", "Před opravou dostanete odhad. Bez vašeho souhlasu nic navíc neděláme."], ["Staré díly vám ukážeme", "Uvidíte, co jsme měnili a proč."], ["Náhradní řešení", "Domluvíme odvoz domů nebo do práce, když auto zůstane přes noc."], ["Záruka 12 měsíců", "Na práci i na díly, které jsme dodali."]];
+  $('whyList').innerHTML = why.map(([t, d]) => `
+    <li class="flex gap-3">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-cta-500 text-white grid place-items-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+      </span>
+      <span><strong class="block text-lg text-brand-800">${t}</strong><span class="text-slate-600">${d}</span></span>
+    </li>`).join('');
+
+  /* --- Recenze (ukázkové) --- */
+  const reviews = [["Tomáš V.", "Poruba", "Svítila mi kontrolka motoru. Diagnostika na počkání, oprava druhý den a cena přesně podle dohody."], ["Eva H.", "Pustkovec", "Konečně servis, kde mi všechno vysvětlí normálně. Ukázali mi i staré brzdové destičky."], ["Radek P.", "Svinov", "Velký servis Octavie i příprava na STK. Rychle, čistě a za férové peníze."]];
+  const star = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>';
+  $('reviewsGrid').innerHTML = reviews.map(([n, p, t]) => `
+    <figure class="bg-white/5 ring-1 ring-white/10 rounded-2xl p-6 flex flex-col">
+      <div class="flex gap-1" aria-label="5 z 5 hvězdiček">${star.repeat(5)}</div>
+      <blockquote class="mt-4 text-white/90 flex-1">„${t}“</blockquote>
+      <figcaption class="mt-5 font-bold">${n} <span class="font-normal text-white/60">· ${p}</span></figcaption>
+    </figure>`).join('');
+
+  /* --- Modál ochrany osobních údajů --- */
+  const modal = $('privacyModal');
+  let lastFocus = null;
+  const openModal = () => { lastFocus = document.activeElement; modal.hidden = false; document.body.style.overflow = 'hidden'; modal.querySelector('[data-close-modal]').focus(); };
+  const closeModal = () => { modal.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+  document.querySelectorAll('[data-open-privacy]').forEach(b => b.addEventListener('click', openModal));
+  modal.querySelector('[data-close-modal]').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  /* --- Cookies (souhlas v localStorage) --- */
+  const KEY = 'cookie_consent_v1';
+  const banner = $('cookieBanner'), choices = $('cookieChoices'), selBtn = $('ckSelect');
+  const readConsent = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const saveConsent = (analytics, marketing) => {
+    const c = { necessary: true, analytics, marketing, date: new Date().toISOString() };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    banner.hidden = true;
+    applyConsent(c);
+  };
+  // Sem lze později doplnit načtení Google Analytics apod. podle souhlasu
+  const applyConsent = c => { document.documentElement.dataset.cookies = [c.analytics && 'analytics', c.marketing && 'marketing'].filter(Boolean).join(' ') || 'necessary'; };
+  const showBanner = () => {
+    const c = readConsent();
+    $('ck-analytics').checked = !!(c && c.analytics);
+    $('ck-marketing').checked = !!(c && c.marketing);
+    choices.classList.add('hidden'); selBtn.textContent = 'Povolit výběr';
+    banner.hidden = false;
+  };
+  $('ckAll').addEventListener('click', () => saveConsent(true, true));
+  $('ckDeny').addEventListener('click', () => saveConsent(false, false));
+  selBtn.addEventListener('click', () => {
+    if (choices.classList.contains('hidden')) { choices.classList.remove('hidden'); selBtn.textContent = 'Uložit výběr'; }
+    else saveConsent($('ck-analytics').checked, $('ck-marketing').checked);
+  });
+  $('cookieSettingsLink').addEventListener('click', showBanner);
+  const existing = readConsent();
+  existing ? applyConsent(existing) : showBanner();
+
+  /* --- Formulář (Web3Forms) --- */
+  const form = $('leadForm'), msg = $('formMsg'), btn = $('submitBtn');
+  const show = (ok, text) => {
+    msg.textContent = text;
+    msg.className = 'mt-4 rounded-xl p-4 font-semibold ' + (ok ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800');
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get('access_key') === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      show(true, 'Děkujeme, objednávka by byla odeslána. (Ukázka: po vložení klíče Web3Forms začne formulář posílat e-maily.)');
+      form.reset();
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Odesílám…';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message);
+      show(true, 'Děkujeme! Objednávku jsme přijali a brzy se ozveme s termínem.');
+      form.reset();
+    } catch (err) {
+      show(false, 'Odeslání se nepovedlo. Zavolejte nám prosím na +420 000 000 000.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Odeslat objednávku';
+    }
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f-name,#f-phone,#f-email,#f-topic,#f-msg').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
