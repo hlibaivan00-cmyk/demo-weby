@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Pilates | Pilates v malých skupinách v Ostravě</title>
+<meta name="claude:search" content="Ukázkový jednostránkový web pro butikové studio pilates v češtině. Obsahuje představení studia, lekce, ceník, rozvrh, rezervační formulář a kontakt. Klidný editoriální vzhled: krémové pozadí, velká antikva, oblouky a teplé fotografie.">
+<meta name="description" content="Pilates na podložce i na reformeru. Malé skupiny, osobní přístup a klidné prostředí v Ostravě. Vyberte si lekci a rezervujte termín.">
+<!-- Ukázka: před spuštěním ostrého webu tento řádek smažte, aby stránku našel Google -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237A8471'/%3E%3Cpath d='M18 50V31a14 14 0 0 1 28 0v19' fill='none' stroke='%23FAF8F5' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23FAF8F5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: {
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+      },
+      colors: { krem: '#FAF8F5', pisek: '#F0EBE3', espresso: '#2C2623', oliva: '#7A8471', 'oliva-tm': '#5C6554' }
+    } }
+  }
+</script>
+<style>
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { overflow-x: clip; }
+  * { min-width: 0; }
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; text-wrap: balance; }
+  h1 { font-size: clamp(3.1rem, 6.9vw, 6.5rem); line-height: .96; letter-spacing: -.022em; }
+  h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.018em; }
+  h3 { font-size: clamp(1.9rem, 2.6vw, 2.4rem); line-height: 1.08; letter-spacing: -.01em; }
+  input, textarea, select { font-size: 16px; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid #5C6554; outline-offset: 4px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 1.9rem; border-radius: 999px; font-weight: 500; white-space: nowrap; transition: background-color .4s, color .4s, border-color .4s; }
+  .btn-plne { background: #2C2623; color: #FAF8F5; }
+  .btn-plne:hover { background: #5C6554; }
+  .btn-linka { border: 1px solid rgba(44, 38, 35, .3); }
+  .btn-linka:hover { border-color: #2C2623; background: #2C2623; color: #FAF8F5; }
+
+  /* Podtržení, které se při najetí znovu nakreslí */
+  .odkaz { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size .45s; }
+  .odkaz:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+  /* Fotky: dokud se nenačtou (nebo když selžou), je vidět klidná plocha s obloukem */
+  .foto { position: relative; overflow: hidden; background: #E4DBCF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M34 74V48a16 16 0 0 1 32 0v26' fill='none' stroke='%23FAF8F5' stroke-width='1.2'/%3E%3Ccircle cx='50' cy='52' r='5' fill='%23FAF8F5'/%3E%3C/svg%3E") center / min(60%, 260px) no-repeat; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+  .foto img.chyba { opacity: 0; }
+  a:hover > .foto img, a:hover .foto img { transform: scale(1.04); }
+
+  /* Jemné zobrazení při posunu stránky */
+  .js .nabeh { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .js .nabeh.videt { opacity: 1; transform: none; }
+
+  @keyframes vznaseni { 50% { transform: translateY(-9px); } }
+  .stitek { animation: vznaseni 7s ease-in-out infinite; }
+
+  .pole { width: 100%; margin-top: .35rem; padding: .7rem 0; background: transparent; border: 0; border-bottom: 1px solid rgba(44, 38, 35, .35); border-radius: 0; outline: none; transition: border-color .3s, box-shadow .3s; }
+  select.pole { margin-left: -4px; }
+  .pole:focus { border-color: #5C6554; box-shadow: 0 1px 0 #5C6554; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, .js .nabeh { transition: none !important; animation: none !important; }
+    .js .nabeh { opacity: 1; transform: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="bg-krem text-espresso font-sans text-[17px] leading-[1.75] antialiased">
+<a href="#obsah" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-krem focus:p-4">Přejít k&nbsp;obsahu</a>
+
+<!-- ===== HLAVIČKA ===== -->
+<header class="sticky top-0 z-40 bg-krem/80 backdrop-blur-xl">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-20 grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6">
+    <a href="#uvod" class="justify-self-start flex items-center gap-3 font-serif text-[1.7rem] leading-none whitespace-nowrap">
+      <svg class="w-7 h-9 text-oliva" viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 35V14a12 12 0 0 1 24 0v21"/><circle cx="14" cy="18" r="4" fill="currentColor" stroke="none"/></svg>
+      Studio Pilates
+    </a>
+    <nav class="hidden lg:flex items-center gap-10 text-base" aria-label="Hlavní navigace">
+      <a class="hover:text-oliva-tm transition-colors duration-300" href="#o-studiu">O&nbsp;studiu</a>
+      <a class="hover:text-oliva-tm transition-colors duration-300" href="#lekce">Lekce</a>
+      <a class="hover:text-oliva-tm transition-colors duration-300" href="#cenik">Ceník</a>
+      <a class="hover:text-oliva-tm transition-colors duration-300" href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="justify-self-end flex items-center gap-2">
+      <a href="#rezervace" class="btn btn-plne !hidden sm:!inline-flex !min-h-[46px] !px-6 text-base">Rezervovat lekci</a>
+      <button id="menuBtn" type="button" class="lg:hidden w-12 h-12 -mr-3 grid place-items-center" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path id="menuIkona" d="M3 10h22M3 18h22"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-80px)] bg-krem px-5 sm:px-8 pt-6 pb-10 flex flex-col overflow-y-auto" aria-label="Mobilní navigace" hidden>
+    <a class="py-4 border-b border-espresso/10 font-serif text-4xl" href="#o-studiu">O&nbsp;studiu</a>
+    <a class="py-4 border-b border-espresso/10 font-serif text-4xl" href="#lekce">Lekce</a>
+    <a class="py-4 border-b border-espresso/10 font-serif text-4xl" href="#cenik">Ceník</a>
+    <a class="py-4 border-b border-espresso/10 font-serif text-4xl" href="#kontakt">Kontakt</a>
+    <a class="btn btn-plne mt-10" href="#rezervace">Rezervovat lekci</a>
+  </nav>
+</header>
+
+<main id="obsah">
+
+<!-- ===== ÚVOD ===== -->
+<section id="uvod" class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-24 lg:pt-10 lg:pb-32 grid lg:grid-cols-[minmax(0,1.32fr)_minmax(0,1fr)] gap-14 lg:gap-16 items-center">
+  <div>
+    <h1>Pohyb, po&nbsp;kterém se&nbsp;vám uleví</h1>
+    <p class="mt-8 lg:mt-10 max-w-[31em] text-lg lg:text-xl leading-relaxed text-espresso/80">Pilates v&nbsp;malé skupině a&nbsp;vlastním tempem. Na podložce i&nbsp;na reformeru, s&nbsp;lektorkou, která si všimne, jak dýcháte.</p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="#rezervace" class="btn btn-plne">Rezervovat termín</a>
+      <a href="#lekce" class="btn btn-linka">Prohlédnout lekce</a>
+    </div>
+  </div>
+  <div class="relative w-full max-w-[440px] lg:max-w-[500px] mx-auto lg:mr-0">
+    <div class="absolute inset-0 translate-x-4 -translate-y-4 sm:translate-x-6 sm:-translate-y-5 rounded-t-[280px] rounded-b-2xl border border-oliva/60" aria-hidden="true"></div>
+    <div class="foto aspect-[4/5.4] rounded-t-[280px] rounded-b-2xl">
+      <img src="https://images.unsplash.com/photo-1747238415033-b74eec07eb59?auto=format&fit=crop&w=1100&q=80" alt="Žena cvičí na reformeru ve světlém studiu s oblouky" fetchpriority="high" onerror="this.classList.add('chyba')">
+    </div>
+    <p class="stitek absolute -left-2 sm:-left-10 bottom-10 bg-krem rounded-full pl-5 pr-6 py-3.5 flex items-center gap-3 text-base font-medium shadow-[0_18px_50px_-12px_rgba(44,38,35,.28)]">
+      <span class="w-2 h-2 rounded-full bg-oliva" aria-hidden="true"></span>Malé skupiny <span class="text-oliva" aria-hidden="true">•</span> Osobní přístup
+    </p>
+  </div>
+</section>
+
+<!-- ===== O STUDIU ===== -->
+<section id="o-studiu" class="border-t border-espresso/10">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-36">
+    <h2 class="nabeh lg:ml-[16.66%] max-w-[17em] !text-[clamp(2.2rem,4.5vw,4.1rem)] !leading-[1.08]">Nejde o&nbsp;výkon ani o&nbsp;dokonalou postavu. Jde o&nbsp;to narovnat se, nadechnout a&nbsp;odejít lehčí, než jste přišli.</h2>
+    <div class="nabeh mt-16 lg:mt-24 lg:ml-[16.66%] grid sm:grid-cols-2 gap-x-16">
+      <div class="py-8 border-t border-espresso/10"><h3>Nejvýš šest lidí</h3><p class="mt-3 max-w-[30em] text-espresso/80">Na každého zbude čas. Lektorka vám pomůže s&nbsp;postavením i&nbsp;s&nbsp;dechem.</p></div>
+      <div class="py-8 border-t border-espresso/10"><h3>Začátečníci vítáni</h3><p class="mt-3 max-w-[30em] text-espresso/80">Nemusíte nic umět ani být ohební. Stačí pohodlné oblečení a&nbsp;ponožky.</p></div>
+      <div class="py-8 border-t border-espresso/10"><h3>Cviky podle vás</h3><p class="mt-3 max-w-[30em] text-espresso/80">Ztuhlá šíje, sedavá práce, návrat po porodu. Ke každému cviku máme lehčí i&nbsp;těžší variantu.</p></div>
+      <div class="py-8 border-t border-espresso/10"><h3>Klid místo spěchu</h3><p class="mt-3 max-w-[30em] text-espresso/80">Žádná hlasitá hudba, žádné honění za výkonem. Před lekcí si u&nbsp;nás můžete dát čaj.</p></div>
+    </div>
+  </div>
+  <div class="nabeh lg:pl-12">
+    <div class="foto aspect-[4/3] sm:aspect-[16/8] lg:aspect-[16/6.4] lg:rounded-l-[2.5rem]">
+      <img class="object-[50%_60%]" loading="lazy" src="https://images.unsplash.com/photo-1747240549807-fc3962949818?auto=format&fit=crop&w=2000&q=80" alt="Klidné cvičení na reformeru v teple osvětleném studiu" onerror="this.classList.add('chyba')">
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEKCE ===== -->
+<section id="lekce" class="py-24 lg:py-36">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="nabeh grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-x-16 gap-y-6 items-end">
+      <h2>Vyberte si, jak chcete cvičit</h2>
+      <p class="max-w-[32em] text-lg text-espresso/80">Nevíte si rady? Začněte na podložce. Po první lekci společně poznáme, co vám sedne.</p>
+    </div>
+    <div class="mt-16 lg:mt-24 grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-x-16 gap-y-20 items-start">
+      <div class="grid gap-20 lg:gap-28">
+        <a href="#rezervace" data-lekce="Reformer" class="nabeh block">
+          <div class="foto aspect-[4/5] lg:aspect-[1/1.08] rounded-2xl"><img class="object-[50%_70%]" loading="lazy" src="https://images.unsplash.com/photo-1747239202356-764770773c9a?auto=format&fit=crop&w=1400&q=80" alt="Boční opora na reformeru ve studiu v béžových tónech" onerror="this.classList.add('chyba')"></div>
+          <h3 class="mt-7">Reformer a&nbsp;stroje</h3>
+          <p class="mt-3 max-w-[34em] text-espresso/80">Pohyblivá plocha a&nbsp;pružiny tělo zároveň podpírají i&nbsp;prověří. Skvělé, když chcete zesílit a&nbsp;přitom šetřit klouby.</p>
+          <span class="inline-block mt-4 font-medium odkaz">Rezervovat reformer</span>
+        </a>
+        <a href="#rezervace" data-lekce="Zdravá záda" class="nabeh block">
+          <div class="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-3 sm:gap-5">
+            <div class="foto aspect-[1/1] sm:aspect-[4/3] rounded-2xl"><img class="object-[38%_50%]" loading="lazy" src="https://images.unsplash.com/photo-1767611102585-baf80e9be291?auto=format&fit=crop&w=1200&q=80" alt="Uvolnění zad v pozici dítěte na podložce" onerror="this.classList.add('chyba')"></div>
+            <div class="foto rounded-t-[160px] rounded-b-2xl"><img class="object-[50%_35%]" loading="lazy" src="https://images.unsplash.com/photo-1710897869539-a48e3d69a8d7?auto=format&fit=crop&w=800&q=80" alt="Těhotná žena stojí vzpřímeně a drží si bříško" onerror="this.classList.add('chyba')"></div>
+          </div>
+          <h3 class="mt-7">Zdravá záda a&nbsp;těhotenský pilates</h3>
+          <p class="mt-3 max-w-[34em] text-espresso/80">Pomalejší lekce pro bolavá záda a&nbsp;pro nastávající maminky. V&nbsp;těhotenství si cvičení nejdřív potvrďte u&nbsp;svého lékaře.</p>
+          <span class="inline-block mt-4 font-medium odkaz">Rezervovat jemnou lekci</span>
+        </a>
+      </div>
+      <div class="grid gap-20 lg:gap-28 lg:pt-40">
+        <a href="#rezervace" data-lekce="Pilates Matwork" class="nabeh block">
+          <div class="foto aspect-[4/3] rounded-2xl"><img class="object-[42%_60%]" loading="lazy" src="https://images.unsplash.com/photo-1767611126399-830f9e6ee0d8?auto=format&fit=crop&w=1200&q=80" alt="Cvik na střed těla na podložce v bílé místnosti" onerror="this.classList.add('chyba')"></div>
+          <h3 class="mt-7">Pilates Matwork</h3>
+          <p class="mt-3 max-w-[30em] text-espresso/80">Klasika na podložce. Naučíte se zapojit střed těla a&nbsp;dýchat tak, aby vám to pomáhalo i&nbsp;mimo studio.</p>
+          <span class="inline-block mt-4 font-medium odkaz">Rezervovat Matwork</span>
+        </a>
+        <a href="#rezervace" data-lekce="Individuální lekce" class="nabeh block">
+          <div class="foto aspect-[4/5] rounded-2xl"><img loading="lazy" src="https://images.unsplash.com/photo-1747239069226-55382c570116?auto=format&fit=crop&w=1000&q=80" alt="Protažení nohy s popruhem na reformeru" onerror="this.classList.add('chyba')"></div>
+          <h3 class="mt-7">Individuální lekce</h3>
+          <p class="mt-3 max-w-[30em] text-espresso/80">Hodina jen pro vás. Ideální na začátek, po delší pauze nebo když chcete řešit něco konkrétního.</p>
+          <span class="inline-block mt-4 font-medium odkaz">Rezervovat individuální lekci</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CENÍK A ROZVRH ===== -->
+<section id="cenik" class="bg-pisek py-24 lg:py-36">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="nabeh grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-x-16 gap-y-10">
+      <div><h2>Ceník</h2><p class="mt-5 max-w-[24em] text-espresso/80">Podložky i&nbsp;pomůcky máte v&nbsp;ceně. Platit můžete hotově, kartou nebo převodem.</p></div>
+      <dl id="cenikList" class="border-t border-espresso/10"></dl>
+    </div>
+    <div id="rozvrh" class="nabeh mt-24 lg:mt-32 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-x-16 gap-y-10">
+      <div><h2>Rozvrh</h2><p class="mt-5 max-w-[24em] text-espresso/80">Lekce trvá 55 minut. Když vám do toho něco přijde, dejte nám vědět den předem.</p></div>
+      <dl id="rozvrhList" class="border-t border-espresso/10"></dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REZERVACE ===== -->
+<section id="rezervace" class="py-24 lg:py-36">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-x-20 gap-y-14 items-center">
+    <div class="nabeh">
+      <h2>Najdeme vám místo</h2>
+      <p class="mt-6 max-w-[28em] text-lg text-espresso/80">Napište, na co máte chuť a&nbsp;kdy se vám to hodí. Ozveme se a&nbsp;termín spolu potvrdíme.</p>
+      <div class="foto hidden lg:block mt-12 w-[78%] aspect-[4/4.6] rounded-t-[280px] rounded-b-2xl"><img loading="lazy" src="https://images.unsplash.com/photo-1747237602396-20cb5331ee7b?auto=format&fit=crop&w=900&q=80" alt="Detail cvičení s popruhy na reformeru" onerror="this.classList.add('chyba')"></div>
+    </div>
+
+    <!--
+      ONLINE KALENDÁŘ: až bude účet v Reservio nebo Calendly, nahraďte celý <form> tímto blokem:
+      <iframe src="https://VAS-ODKAZ" title="Online rezervace" loading="lazy" class="w-full h-[720px] rounded-2xl border border-espresso/10"></iframe>
+    -->
+    <!-- Formulář posílá Web3Forms. Klíč zdarma získáte na web3forms.com a vložíte ho do pole access_key. -->
+    <form id="leadForm" action="https://api.web3forms.com/submit" method="POST" class="nabeh bg-pisek rounded-[2rem] px-6 py-10 sm:p-12 lg:p-14 grid sm:grid-cols-2 gap-x-10 gap-y-8">
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="Nová rezervace z webu">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+      <label class="font-medium">Jméno<input id="f-jmeno" class="pole font-normal" name="name" required autocomplete="name"></label>
+      <label class="font-medium">Telefon<input id="f-telefon" class="pole font-normal" name="phone" type="tel" required autocomplete="tel"></label>
+      <label class="font-medium">E-mail<input id="f-email" class="pole font-normal" name="email" type="email" required autocomplete="email"></label>
+      <label class="font-medium">Výběr lekce
+        <select id="f-lekce" class="pole font-normal" name="lesson">
+          <option>Pilates Matwork</option>
+          <option>Reformer</option>
+          <option>Individuální lekce</option>
+          <option>Zdravá záda</option>
+          <option>Těhotenský pilates</option>
+          <option>Potřebuji poradit</option>
+        </select></label>
+      <label class="font-medium sm:col-span-2">Poznámka<textarea id="f-poznamka" class="pole font-normal" name="message" rows="3" placeholder="Třeba kdy máte čas"></textarea></label>
+      <div class="sm:col-span-2">
+        <button id="submitBtn" class="btn btn-plne w-full sm:w-auto">Odeslat rezervaci</button>
+        <p class="mt-5 text-[15px] leading-relaxed text-espresso/80">Odesláním souhlasíte se zpracováním osobních údajů, abychom vás mohli kontaktovat ohledně rezervace. Podrobnosti najdete v <button type="button" data-open-privacy class="underline underline-offset-4">zásadách ochrany osobních údajů</button>.</p>
+        <p id="formMsg" role="status" class="mt-5 font-medium" hidden></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ===== KONTAKT A PATIČKA ===== -->
+<footer id="kontakt" class="bg-espresso text-krem">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-24 lg:pt-32 pb-10">
+    <div class="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-16 gap-y-14">
+      <div>
+        <h2>Přijďte se podívat</h2>
+        <p class="mt-8 font-serif lining-nums text-3xl sm:text-4xl leading-snug"><a class="odkaz whitespace-nowrap" href="tel:+420000000000">+420 000 000 000</a><br><a class="odkaz" href="mailto:info@pilates-studio.cz">info@pilates-studio.cz</a></p>
+      </div>
+      <div>
+        <h3>Kde nás najdete</h3>
+        <address class="mt-5 not-italic text-krem/80">Studio Pilates<br>Ulice 000/00<br>700 00 Ostrava</address>
+      </div>
+      <div>
+        <h3>Otevřeno</h3>
+        <dl class="mt-5 grid grid-cols-[auto_1fr] gap-x-8 text-krem/80">
+          <dt>Po až čt</dt><dd>8:00 až 20:00</dd><dt>Pátek</dt><dd>8:00 až 16:00</dd><dt>Sobota</dt><dd>9:00 až 12:00</dd><dt>Neděle</dt><dd>zavřeno</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mt-24 pt-8 border-t border-krem/15 flex flex-wrap justify-between gap-x-10 gap-y-5 text-[15px] text-krem/75">
+      <p>© <span id="year">2026</span> Studio Pilates, IČO: 12345678, Ulice 000/00, 700 00 Ostrava</p>
+      <p class="flex flex-wrap gap-x-8 gap-y-3">
+        <button type="button" data-open-privacy class="hover:text-krem underline underline-offset-4">Ochrana osobních údajů</button>
+        <button type="button" id="cookieSettingsLink" class="hover:text-krem underline underline-offset-4">Nastavení cookies</button>
+      </p>
+      <p class="w-full">Ukázkový web. Název, kontakty, ceny i&nbsp;rozvrh jsou smyšlené.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== OCHRANA OSOBNÍCH ÚDAJŮ ===== -->
+<div id="privacyModal" class="fixed inset-0 z-[60] bg-espresso/60 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+  <div class="bg-krem rounded-[2rem] w-full max-w-2xl max-h-[88vh] flex flex-col">
+    <div class="flex items-start justify-between gap-4 px-7 sm:px-10 pt-8 pb-4">
+      <p id="privacyTitle" class="font-serif text-4xl leading-none">Ochrana osobních údajů</p>
+      <button type="button" data-close-modal class="w-11 h-11 -mt-2 -mr-3 shrink-0 grid place-items-center" aria-label="Zavřít"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="px-7 sm:px-10 pb-10 overflow-y-auto text-base leading-relaxed space-y-3">
+      <p>Vaše údaje spravuje Studio Pilates, IČO: 12345678, Ulice 000/00, 700 00 Ostrava, info@pilates-studio.cz, +420 000 000 000.</p>
+      <p class="font-semibold pt-3">Co zpracováváme a&nbsp;proč</p>
+      <p>Jméno, telefon, e-mail a&nbsp;text poznámky z&nbsp;rezervačního formuláře. Potřebujeme je, abychom s&nbsp;vámi mohli domluvit termín. Podrobnosti o&nbsp;zdraví prosím do formuláře nepište, probereme je osobně.</p>
+      <p class="font-semibold pt-3">Jak dlouho</p>
+      <p>Zprávy mažeme nejpozději rok po poslední komunikaci, pokud zákon nevyžaduje delší dobu.</p>
+      <p class="font-semibold pt-3">Komu je předáváme</p>
+      <p>Údaje neprodáváme. Technicky je zpracuje služba Web3Forms, která formulář doručí, a&nbsp;poskytovatel e-mailu a&nbsp;hostingu.</p>
+      <p class="font-semibold pt-3">Cookies</p>
+      <p>Nezbytné úložiště si pamatuje vaši volbu. Analytické a&nbsp;marketingové cookies použijeme jen s&nbsp;vaším souhlasem. Změnit ho můžete kdykoli v&nbsp;patičce v&nbsp;části Nastavení cookies.</p>
+      <p class="font-semibold pt-3">Vaše práva</p>
+      <p>Můžete chtít přístup k&nbsp;údajům, jejich opravu, výmaz, omezení zpracování nebo přenos a&nbsp;můžete vznést námitku. Stačí nám napsat. Stížnost přijímá Úřad pro ochranu osobních údajů (uoou.gov.cz).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COOKIES ===== -->
+<div id="cookieBanner" class="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5 pointer-events-none" role="dialog" aria-labelledby="cookieTitle" hidden>
+  <div class="pointer-events-auto max-w-[1080px] mx-auto bg-krem rounded-3xl px-6 py-5 sm:px-8 shadow-[0_20px_70px_-10px_rgba(44,38,35,.35)] flex flex-col md:flex-row md:items-center gap-5 md:gap-10">
+    <div class="flex-1 text-base leading-relaxed">
+      <p id="cookieTitle" class="font-semibold">Tato webová stránka používá cookies</p>
+      <p class="text-espresso/80">Nezbytné potřebujeme k&nbsp;provozu, ostatní jen s&nbsp;vaším souhlasem. <button type="button" data-open-privacy class="underline underline-offset-4">Více informací</button></p>
+    </div>
+    <div class="grid grid-cols-2 gap-2 sm:flex">
+      <button type="button" id="ckDeny" class="btn btn-linka !min-h-[48px] !px-6">Odmítnout</button>
+      <button type="button" id="ckAll" class="btn btn-plne !min-h-[48px] !px-6">Povolit vše</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  /* ===== CENY A ROZVRH (tady se mění nejčastěji) ===== */
+  const cenik = [
+    ['První lekce na zkoušku', 'Matwork, bez závazku', '190 Kč'],
+    ['Jednorázová lekce', 'Matwork nebo Zdravá záda', '290 Kč'],
+    ['Permanentka 10 vstupů', 'Platí čtyři měsíce', '2 600 Kč'],
+    ['Reformer', 'Nejvýš čtyři lidé', '490 Kč'],
+    ['Individuální lekce', '55 minut jen pro vás', '890 Kč']
+  ];
+  const rozvrh = [
+    ['Pondělí', [['9:00', 'Matwork'], ['17:00', 'Reformer'], ['18:15', 'Matwork']]],
+    ['Úterý', [['10:00', 'Těhotenský pilates'], ['17:30', 'Zdravá záda']]],
+    ['Středa', [['9:00', 'Reformer'], ['17:00', 'Matwork'], ['18:15', 'Reformer']]],
+    ['Čtvrtek', [['10:00', 'Zdravá záda'], ['17:30', 'Matwork']]],
+    ['Pátek', [['9:00', 'Matwork'], ['14:30', 'Reformer']]],
+    ['Sobota', [['9:30', 'Matwork']]]
+  ];
+
+  const $ = id => document.getElementById(id);
+  const nbsp = t => t.replace(/ /g, '\u00a0');
+  $('year').textContent = new Date().getFullYear();
+
+  $('cenikList').innerHTML = cenik.map(([n, p, c]) => `
+    <div class="py-6 border-b border-espresso/10 flex items-baseline justify-between gap-6">
+      <dt><span class="font-serif lining-nums text-[1.7rem] sm:text-3xl leading-tight">${n}</span><span class="block mt-1 text-base text-espresso/75">${p}</span></dt>
+      <dd class="font-serif text-[1.7rem] sm:text-3xl lining-nums shrink-0 whitespace-nowrap">${nbsp(c)}</dd>
+    </div>`).join('');
+
+  $('rozvrhList').innerHTML = rozvrh.map(([den, lekce]) => `
+    <div class="py-5 border-b border-espresso/10 grid sm:grid-cols-[150px_minmax(0,1fr)] gap-x-6 gap-y-2 items-baseline">
+      <dt class="font-serif text-[1.7rem] leading-tight">${den}</dt>
+      <dd class="flex flex-wrap gap-x-9 gap-y-1">${lekce.map(([h, l]) => `<span class="whitespace-nowrap"><strong class="font-semibold">${h}</strong> ${nbsp(l)}</span>`).join('')}</dd>
+    </div>`).join('');
+
+  /* ===== MOBILNÍ MENU ===== */
+  const menuBtn = $('menuBtn'), mobileNav = $('mobileNav');
+  const menu = otevrit => {
+    mobileNav.hidden = !otevrit;
+    menuBtn.setAttribute('aria-expanded', otevrit);
+    menuBtn.setAttribute('aria-label', otevrit ? 'Zavřít menu' : 'Otevřít menu');
+    $('menuIkona').setAttribute('d', otevrit ? 'M6 6l16 16M22 6L6 22' : 'M3 10h22M3 18h22');
+    document.body.style.overflow = otevrit ? 'hidden' : '';
+  };
+  menuBtn.addEventListener('click', () => menu(mobileNav.hidden));
+  mobileNav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) menu(false); });
+
+  /* ===== ZOBRAZENÍ PŘI POSUNU ===== */
+  const nabeh = document.querySelectorAll('.nabeh');
+  if ('IntersectionObserver' in window) {
+    const pozorovatel = new IntersectionObserver(zaznamy => zaznamy.forEach(z => {
+      if (z.isIntersecting) { z.target.classList.add('videt'); pozorovatel.unobserve(z.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    nabeh.forEach(e => pozorovatel.observe(e));
+  } else nabeh.forEach(e => e.classList.add('videt'));
+
+  /* ===== KLIK NA LEKCI JI PŘEDVYBERE VE FORMULÁŘI ===== */
+  document.querySelectorAll('[data-lekce]').forEach(a => a.addEventListener('click', () => { $('f-lekce').value = a.dataset.lekce; }));
+
+  /* ===== OCHRANA ÚDAJŮ ===== */
+  const modal = $('privacyModal');
+  let zpet = null;
+  const zavri = () => { modal.hidden = true; document.body.style.overflow = ''; if (zpet) zpet.focus(); };
+  document.querySelectorAll('[data-open-privacy]').forEach(b => b.addEventListener('click', () => {
+    zpet = b; modal.hidden = false; document.body.style.overflow = 'hidden'; modal.querySelector('[data-close-modal]').focus();
+  }));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close-modal]')) zavri(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!modal.hidden) zavri(); else if (!mobileNav.hidden) { menu(false); menuBtn.focus(); }
+  });
+
+  /* ===== COOKIES (volba se ukládá do localStorage) ===== */
+  const KEY = 'cookie_consent_v1', lista = $('cookieBanner');
+  const nacti = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const pouzij = souhlas => {
+    // Sem patří spuštění Google Analytics nebo reklamních měření, ale jen když souhlas.optional === true
+    document.documentElement.dataset.cookies = souhlas.optional ? 'all' : 'necessary';
+  };
+  const uloz = optional => {
+    const souhlas = { necessary: true, optional, date: new Date().toISOString() };
+    try { localStorage.setItem(KEY, JSON.stringify(souhlas)); } catch (e) { /* soukromý režim */ }
+    lista.hidden = true;
+    pouzij(souhlas);
+  };
+  $('ckAll').addEventListener('click', () => uloz(true));
+  $('ckDeny').addEventListener('click', () => uloz(false));
+  $('cookieSettingsLink').addEventListener('click', () => { lista.hidden = false; $('ckAll').focus(); });
+  const ulozeno = nacti();
+  if (ulozeno) pouzij(ulozeno); else lista.hidden = false;
+
+  /* ===== FORMULÁŘ (Web3Forms) ===== */
+  const form = $('leadForm'), btn = $('submitBtn');
+  const zprava = (ok, text) => { const m = $('formMsg'); m.hidden = false; m.textContent = text; m.style.color = ok ? '#4F5847' : '#9A3324'; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get('access_key') === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      zprava(true, 'Tohle je ukázka, rezervace se nikam neodeslala. Formulář začne fungovat po spuštění webu.');
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Odesílám…';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      form.reset();
+      zprava(true, 'Rezervaci máme. Brzy se ozveme a termín potvrdíme.');
+    } catch (chyba) {
+      zprava(false, 'Rezervaci se nepodařilo odeslat. Zavolejte nám prosím na +420 000 000 000.');
+    }
+    btn.disabled = false; btn.textContent = 'Odeslat rezervaci';
+  });
+}
+</script>
+</body>
+</html>

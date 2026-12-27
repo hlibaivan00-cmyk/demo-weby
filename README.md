@@ -3,8 +3,8 @@
 Demo webové stránky pro malé firmy v Porubě. Každá složka je samostatný statický web (`index.html`).
 
 ## Nasazení na Vercel
-1. Vercel → Add New → Project → importovat tento repozitář.
-2. V nastavení **Root Directory** zvolit složku (např. `autoservis`).
-3. Framework Preset: **Other**, bez build příkazu → Deploy.
+Celý repozitář je jeden projekt ve Vercelu (Root Directory: kořen repozitáře, Framework Preset: **Other**, bez build příkazu).
+Každé demo má vlastní adresu podle složky, např. `/autoservis/`. Kořen (`/`) je přehled ukázek.
 
-Pro každé demo vytvořte ve Vercelu samostatný projekt se stejným repozitářem a jinou Root Directory.
+- `vercel.json` posílá `X-Robots-Tag: noindex`, aby se smyšlené firmy neobjevily ve vyhledávání.
+- `pilates-ka` je návrh pro skutečné studio, proto není v přehledu ukázek.
